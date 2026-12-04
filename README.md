@@ -2,7 +2,7 @@
 
 <a id="turkce"></a>
 
-# asil-sound-finder
+# yoruldum-sound-finder
 
 Tarayıcı sekmesinde çalan şarkıyı bulan bir Chrome eklentisidir. Instagram, TikTok, YouTube, Twitch ya da herhangi bir sitede arka planda çalan müziği dinler; şarkı adını, sanatçıyı, kapağı ve Spotify / YouTube / Apple Music bağlantılarını gösterir. Mikrofon kullanmaz, API anahtarı gerektirmez.
 
@@ -32,7 +32,7 @@ Tarayıcı sekmesinde çalan şarkıyı bulan bir Chrome eklentisidir. Instagram
 - Tanıma 4., 8. ve 12. saniyelerde denenir; şarkı bulunduğu anda dinleme durur.
 - Sonuç ekranında şarkının albümü, yılı, türü ve şarkının hangi anında yakalandığı da gösterilir.
 - Bulunan şarkılar geçmişe kaydedilir. Aynı şarkı tekrar bulunursa listede tekrarlanmaz, en üste taşınır.
-- Sayfada sağ tıklayıp **asil-sound-finder ile şarkıyı bul** seçeneğiyle paneli açıp dinlemeyi doğrudan başlatabilirsiniz.
+- Sayfada sağ tıklayıp **yoruldum-sound-finder ile şarkıyı bul** seçeneğiyle paneli açıp dinlemeyi doğrudan başlatabilirsiniz.
 - Arayüz, bilgisayarın saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır.
 
 ## Gereksinimler
@@ -94,7 +94,7 @@ Tanıma, Shazam'ın veritabanında bulunan şarkılarla sınırlıdır. Canlı p
 
 <a id="english"></a>
 
-# asil-sound-finder
+# yoruldum-sound-finder
 
 A Chrome extension that identifies the song playing in a browser tab. It listens to music playing on Instagram, TikTok, YouTube, Twitch or any other site and shows the song title, artist, cover art and Spotify / YouTube / Apple Music links. It does not use the microphone and does not require an API key.
 
@@ -124,7 +124,7 @@ A Chrome extension that identifies the song playing in a browser tab. It listens
 - Recognition is attempted at 4, 8 and 12 seconds; listening stops as soon as the song is found.
 - The result screen also shows the album, release year, genre and the moment in the song where it was caught.
 - Found songs are saved to the history. If the same song is found again, it is moved to the top instead of being duplicated.
-- Right-click on a page and choose **Find the song with asil-sound-finder** to open the panel and start listening right away.
+- Right-click on a page and choose **Find the song with yoruldum-sound-finder** to open the panel and start listening right away.
 - The interface opens in Turkish if the computer's time zone is set to Turkey, and in English otherwise.
 
 ## Requirements
