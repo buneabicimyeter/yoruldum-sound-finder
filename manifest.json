@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "yoruldum-sound-finder",
-  "version": "1.0.0",
-  "description": "Identify the song playing in any browser tab with no microphone and no API key. Made by asiltares: github.com/asiltares",
-  "homepage_url": "https://github.com/asiltares/yoruldum-sound-finder",
+  "version": "1.2.0",
+  "description": "Identify the song playing in any browser tab with no microphone and no API key. Made by asiltares: github.com/buneabicimyeter",
+  "homepage_url": "https://github.com/buneabicimyeter/yoruldum-sound-finder",
   "permissions": [
     "tabCapture",
     "offscreen",

@@ -1,5 +1,6 @@
 import { addToHistory } from "../lib/history.js";
 import { t } from "../lib/i18n.js";
+import { checkUpdate, REPO_URL } from "../lib/update-check.js";
 
 const OFFSCREEN_URL = "offscreen/offscreen.html";
 const MENU_ID = "asf-find";
@@ -53,12 +54,14 @@ async function openPopupFallback(tabId, auto = false) {
 chrome.action.onClicked.addListener((tab) => openPanel(tab));
 
 chrome.runtime.onInstalled.addListener(() => {
+  checkUpdate(true).catch(() => {});
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: MENU_ID, title: t("contextMenu"), contexts: ["all"] });
   });
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  checkUpdate().catch(() => {});
   chrome.contextMenus.update(MENU_ID, { title: t("contextMenu") }, () => void chrome.runtime.lastError);
 });
 
@@ -68,6 +71,16 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.target !== "background") return;
+
+  if (msg.type === "checkUpdate") {
+    checkUpdate(Boolean(msg.force)).then(sendResponse, () => sendResponse(null));
+    return true;
+  }
+
+  if (msg.type === "openRepo") {
+    chrome.tabs.create({ url: REPO_URL }).catch(() => {});
+    return;
+  }
 
   if (msg.type === "fallback") {
     if (sender.tab?.id) openPopupFallback(sender.tab.id, !!msg.auto);

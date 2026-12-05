@@ -302,6 +302,18 @@ async function saveToken() {
 $("saveToken").addEventListener("click", saveToken);
 $("token").addEventListener("keydown", (e) => e.key === "Enter" && saveToken());
 
+$("updateBtn").addEventListener("click", () => {
+  chrome.runtime.sendMessage({ target: "background", type: "openRepo" }).catch(() => {});
+  closePanel();
+});
+
+(async () => {
+  const info = await chrome.runtime.sendMessage({ target: "background", type: "checkUpdate" }).catch(() => null);
+  if (!info?.available) return;
+  $("updateVersion").textContent = `${info.current} → ${info.latest}`;
+  $("updateBar").hidden = false;
+})();
+
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "session" && changes.state) {
     if (historyOpen) closeHistory(false);
